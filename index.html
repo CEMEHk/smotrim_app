@@ -196,6 +196,7 @@ select.cp.yr option{color:var(--tx);background:var(--sf)}
 .eph{overflow-x:auto;margin-top:14px}
 .ept{border-collapse:separate;border-spacing:3px;font-size:12px;font-weight:700;margin:0 auto}
 .ept th{color:var(--mu);font-weight:600;padding:2px 4px;white-space:nowrap}
+.ept td.gap{height:10px;min-width:0;padding:0;background:none}
 .ept td{min-width:34px;height:26px;text-align:center;border-radius:6px;padding:0 2px;background:var(--chip)}
 </style>
 </head>
@@ -428,7 +429,7 @@ function epHtml(j){
  if(!ss.some(function(s){return s.r.some(function(v){return v!=null})}))return '<div class="empty">'+th('ep_none')+'</div>';
  var mx=Math.max.apply(null,ss.map(function(s){return s.r.length})),h='<div class="eph"><table class="ept"><tr><th></th>'+ss.map(function(s){return '<th>S'+s.n+'</th>'}).join('')+'</tr>';
  for(var e=0;e<mx;e++)h+='<tr><th>E'+(e+1)+'</th>'+ss.map(function(s){return epCell(s.r[e])}).join('')+'</tr>';
- h+='<tr><th>'+esc(tx('ep_avg'))+'</th>'+ss.map(function(s){var a=s.r.filter(function(v){return v!=null});return epCell(a.length?Math.round(a.reduce(function(p,q){return p+q},0)/a.length*10)/10:null)}).join('')+'</tr></table></div>';
+ h+='<tr><td class="gap" colspan="'+(ss.length+1)+'"></td></tr><tr><th>'+esc(tx('ep_avg'))+'</th>'+ss.map(function(s){var a=s.r.filter(function(v){return v!=null});return epCell(a.length?Math.round(a.reduce(function(p,q){return p+q},0)/a.length*10)/10:null)}).join('')+'</tr></table></div>';
  return h+'<div class="hs">'+th('ep_src_'+j.src)+'</div>'}
 function epSheet(id){var x=byId(id);
  openSheet('<h2>'+th('ep_btn')+'</h2><div class="sub">'+esc(x?x.ru:'')+'</div><div id="epb"><div class="empty">'+th('recs_loading')+'</div></div><div class="acts"><button class="btn" data-open="'+esc(id)+'">'+th('pv_back')+'</button></div>','eps');
